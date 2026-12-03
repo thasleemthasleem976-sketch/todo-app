@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Taskly is a simple task manager that saves your tasks in the browser.">
+  <title>Taskly - To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0b6e66"/>
+          <path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Taskly</span>
+      </div>
+
+      <h1>Today's tasks</h1>
+      <p class="date" id="today"></p>
+
+      <dl class="stats">
+        <div class="stat"><dt>Total</dt><dd id="stat-total">0</dd></div>
+        <div class="stat"><dt>Active</dt><dd id="stat-active">0</dd></div>
+        <div class="stat"><dt>Completed</dt><dd id="stat-done">0</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="container panel-wrap">
+    <section class="panel" aria-label="Task manager">
+      <div class="progress">
+        <div class="progress-head">
+          <span id="progress-text">0 of 0 completed</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Completion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill"></div>
+        </div>
+      </div>
+
+      <form id="form" class="add-form" autocomplete="off">
+        <label class="sr-only" for="text">New task</label>
+        <input id="text" type="text" placeholder="Add a new task..." maxlength="120">
+        <button class="btn btn-primary" type="submit">Add task</button>
+      </form>
+
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" data-filter="done" aria-pressed="false">Done</button>
+      </div>
+
+      <ul id="list" class="task-list"></ul>
+
+      <div id="empty" class="empty" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="12" y="8" width="40" height="48" rx="6" fill="#e3f3f1" stroke="#0b6e66" stroke-width="2"/>
+          <path d="M22 24h20M22 32h20M22 40h12" stroke="#0b6e66" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p id="empty-text"></p>
+      </div>
+
+      <div class="summary">
+        <p id="count" aria-live="polite">0 tasks left</p>
+        <button id="clear" class="btn btn-ghost" type="button">Clear completed</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Your tasks are saved in this browser using localStorage.</p>
+  </footer>
+</body>
+</html>
